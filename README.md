@@ -1,0 +1,1 @@
+# szeregi_strona
