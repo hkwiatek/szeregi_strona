@@ -85,7 +85,7 @@ Rebuild('w1', [
         r`Zbieżność w $L^2$ (średniokwadratowa) pozwala nadać sens nieskończonym sumom $\sum\psi_je_{t-j}$ (Kraina 0, lekcja 6).`
       ],
       ex: r`<p>Rzut monetą co minutę: $\Omega$ = wszystkie nieskończone ciągi O/R; $X_t(\omega)=1$ gdy w minucie $t$ wypadł orzeł, inaczej 0. $E X_t^2=\frac12\lt\infty$ ✓. Proces $\{X_t\}$: dla każdego $\omega$ dostajemy cały ciąg zer i jedynek.</p>`,
-      pit: r`<p>Rozkład Cauchy’ego nie ma wariancji ($E X^2=\infty$) — proces iid Cauchy’ego <b>nie</b> jest szeregiem czasowym w sensie tej definicji (nie leży w $L^2$). Dla takich danych ACF nie ma sensu teoretycznego.</p>`,
+      pit: r`<p>Nie każdy szum ma skończoną wariancję. Przykład: rzucasz monetą do pierwszego orła; po $k$ rzutach $u=2^k$. Wtedy $Eu^2=\sum_k4^k\cdot\frac1{2^k}=2+4+8+\dots=\infty$. Taki proces <b>nie</b> leży w $L^2$, więc ACF nie ma dla niego sensu teoretycznego.</p>`,
       check: { q: r`Dlaczego wymagamy, by wszystkie $X_t$ były na <b>tej samej</b> przestrzeni $(\Omega,\mathcal F,P)$?`, o: ['Żeby mieć sens łączne rozkłady i kowariancje różnych chwil', 'Żeby wszystkie $X_t$ miały ten sam rozkład', 'Żeby $X_t$ były niezależne', 'Żeby czas był dyskretny'], a: 0, why: r`Wspólna przestrzeń = wspólny „scenariusz” dla wszystkich chwil, więc można pytać o zależności między nimi. Nie wymusza ona tego samego rozkładu ani niezależności.` }
     }),
     LN('Zastosowania szeregów czasowych', 'Wykład 1 · s. 2', {
@@ -280,10 +280,10 @@ Rebuild('w1', [
       sym: [[r`$n$`, r`długość „okienka” — dowolna`], [r`$h$`, r`przesunięcie okienka w czasie — dowolne`], [r`łączny rozkład`, r`opis prawdopodobieństw <b>wszystkich naraz</b> wartości w okienku (nie tylko każdej osobno), np. $P(X_1\le a_1,\dots,X_n\le a_n)$`], [r`„tożsamy”`, r`identyczny: te same prawdopodobieństwa dla każdych $a_1..a_n$`]],
       human: r`<p>Wytnij z procesu dowolny kawałek długości $n$ i przesuń go w czasie — statystycznie nie odróżnisz kopii od oryginału. Proces „nie wie, która jest godzina”.</p>`,
       why: r`<p>To najpełniejsza wersja „prawa się nie zmieniają”: niezmienne są <b>wszystkie</b> własności probabilistyczne (rozkłady, momenty dowolnych rzędów, zależności nieliniowe).</p>`,
-      props: [r`$n=1$: każde $X_t$ ma ten sam rozkład.`, r`$n=2$: rozkład pary $(X_t,X_{t+h})$ zależy tylko od $h$.`, r`Trudny do sprawdzenia z danych (trzeba znać całe rozkłady).`, r`Nie wymaga istnienia momentów (iid Cauchy jest ściśle stacjonarny).`],
+      props: [r`$n=1$: każde $X_t$ ma ten sam rozkład.`, r`$n=2$: rozkład pary $(X_t,X_{t+h})$ zależy tylko od $h$.`, r`Trudny do sprawdzenia z danych (trzeba znać całe rozkłady).`, r`Nie wymaga istnienia momentów: $X_t=u_t$ z szumem iid bez wariancji (np. $u_t=\pm2^k$ z prawd. $\frac12\cdot2^{-k}$) jest ściśle stacjonarny.`],
       ex: r`<p>iid szum — ściśle stacjonarny: $(X_1..X_n)$ i $(X_{1+h}..X_{n+h})$ to po $n$ niezależnych kopii tego samego rozkładu.</p>`,
       pit: r`<p>Samo „każde $X_t$ ma ten sam rozkład” (warunek dla $n=1$) <b>nie wystarcza</b>. Trzeba zgodności łącznych rozkładów dla wszystkich $n$.</p>`,
-      check: { q: r`Czy ściśle stacjonarny proces musi mieć skończoną wariancję?`, o: ['Nie', 'Tak', 'Tylko gdy n=1', 'Tylko dla gaussowskich'], a: 0, why: r`Definicja mówi tylko o rozkładach, np. iid Cauchy.` }
+      check: { q: r`Czy ściśle stacjonarny proces musi mieć skończoną wariancję?`, o: ['Nie', 'Tak', 'Tylko gdy n=1', 'Tylko dla gaussowskich'], a: 0, why: r`Definicja mówi tylko o rozkładach. Np. $X_t=u_t$, gdzie $u_t$ iid i $u_t=\pm2^k$ z prawd. $\frac12\cdot2^{-k}$: ściśle stacjonarny, a $Eu_t^2=2+4+8+\dots=\infty$.` }
     }),
     LN('Definicja 2.2: stacjonarność słaba — trzy warunki', 'Wykład 1 · Definicja 2.2, s. 7', {
       gl: ['Stacjonarność słaba'],

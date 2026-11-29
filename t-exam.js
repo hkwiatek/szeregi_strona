@@ -7,21 +7,21 @@
 Topic({
   id: 'e1', group: 'exam', no: 1,
   title: 'Stacjonarność ścisła i słaba + szereg ściśle, ale nie słabo stacjonarny',
-  short: 'Dwie definicje, związek między nimi i kontrprzykład (Cauchy).',
+  short: 'Dwie definicje, związek między nimi i prosty kontrprzykład: AR(1) z „dzikim” szumem.',
   ask: r`Podaj definicję szeregu <b>słabo</b> i <b>ściśle</b> stacjonarnego oraz wskaż przykład szeregu, który jest <b>ściśle stacjonarny, ale nie jest słabo stacjonarny</b>.`,
   need: [
     r`Definicja ścisłej stacjonarności: rozkłady łączne niezmiennicze na przesunięcia, dla <b>każdego</b> $n$ i <b>każdego</b> $h$.`,
     r`Definicja słabej stacjonarności: <b>trzy</b> warunki — $E X_t^2\lt\infty$, stała średnia, kowariancja zależna tylko od opóźnienia.`,
     r`Związek: ścisła + skończony drugi moment ⇒ słaba; w drugą stronę nie (poza procesem gaussowskim).`,
-    r`Kontrprzykład: ciąg iid z rozkładu bez skończonej wariancji (np. Cauchy’ego) + <b>uzasadnienie obu części</b>: dlaczego ściśle i dlaczego nie słabo.`
+    r`Kontrprzykład: prosty proces (np. $X_t=u_t$ albo $X_t=0.5X_{t-1}+u_t$) z szumem iid <b>bez skończonej wariancji</b> + <b>uzasadnienie obu części</b>: dlaczego ściśle i dlaczego nie słabo.`
   ],
   answer: ANS([
     [r`<b>Def. (ścisła stacjonarność).</b> Proces $\{X_t\}_{t\in\mathbb Z}$ jest ściśle stacjonarny, jeśli dla każdego $n\in\mathbb N_+$, każdych $t_1,\dots,t_n\in\mathbb Z$ i każdego $h\in\mathbb Z$ wektory $(X_{t_1},\dots,X_{t_n})$ oraz $(X_{t_1+h},\dots,X_{t_n+h})$ mają <b>ten sam rozkład łączny</b>.`, r`Kluczowe słowa: „każdego $n$”, „każdego $h$”, „rozkład łączny”. Na wykładzie z $t_i=i$: $(X_1,\dots,X_n)\overset d=(X_{1+h},\dots,X_{n+h})$.`],
     [r`<b>Def. (słaba stacjonarność).</b> Proces $\{X_t\}$ jest słabo stacjonarny, jeśli: (1) $E X_t^2\lt\infty$ dla każdego $t$; (2) $E X_t=\mu$ nie zależy od $t$; (3) $\mathrm{Cov}(X_t,X_{t+h})=\gamma(h)$ zależy tylko od $h$, nie od $t$.`, r`Trzy warunki — wypisz wszystkie trzy. Warunek (1) jest konieczny, bo bez niego (2) i (3) mogą nie mieć sensu.`],
     [r`<b>Związek.</b> Jeśli proces jest ściśle stacjonarny i $E X_t^2\lt\infty$, to jest słabo stacjonarny. Odwrotnie na ogół nie (wyjątek: proces gaussowski).`, r`Za to zdanie zwykle jest dodatkowy punkt — pokazuje, że rozumiesz, po co jest ten przykład.`],
-    [r`<b>Przykład.</b> $X_t$ — ciąg niezależnych zmiennych o jednakowym rozkładzie Cauchy’ego, gęstość $f(x)=\frac{1}{\pi(1+x^2)}$.`, null],
-    [r`<b>Ściśle stacjonarny:</b> z niezależności i jednakowego rozkładu $P(X_{t_1+h}\le x_1,\dots,X_{t_n+h}\le x_n)=\prod_{i=1}^nF(x_i)=P(X_{t_1}\le x_1,\dots,X_{t_n}\le x_n)$ — dystrybuanta łączna nie zależy od $h$.`, r`Rozkład łączny iid = iloczyn tych samych dystrybuant, a w iloczynie nie ma $t$.`],
-    [r`<b>Nie jest słabo stacjonarny:</b> $E X_t^2=\int_{-\infty}^{\infty}\frac{x^2}{\pi(1+x^2)}dx=\infty$, bo funkcja podcałkowa dąży do $\frac1\pi\ne0$ przy $x\to\pm\infty$. Warunek (1) nie zachodzi (nawet $E|X_t|=\infty$, więc średnia nie istnieje).`, r`Wystarczy obalić jeden warunek. Najłatwiej pierwszy.`]
+    [r`<b>Przykład.</b> Szum „z rzutów monetą”: w każdej chwili $t$ rzucamy monetą, aż wypadnie orzeł; jeśli trwało to $k$ rzutów, to $u_t=\pm2^k$ (znak losujemy drugą monetą). Czyli $P(u_t=\pm2^k)=\tfrac12\cdot\tfrac1{2^k}$, $k=1,2,\dots$, i $u_t$ są niezależne. Bierzemy $X_t=0.5X_{t-1}+u_t$ (albo po prostu $X_t=u_t$).`, r`To zwykły AR(1) — tylko szum jest „dziki”: rzadko, ale czasem wylosuje gigantyczną wartość.`],
+    [r`<b>Ściśle stacjonarny:</b> $u_t$ są iid, a $X_t=\sum_{j\ge0}0.5^ju_{t-j}$ to <b>ten sam przepis</b> zastosowany do ciągu iid przesuniętego w czasie. Przesunięcie ciągu iid nie zmienia jego rozkładu, więc nie zmienia też rozkładu $(X_{t_1+h},\dots,X_{t_n+h})$.`, r`Dla $X_t=u_t$ jeszcze prościej: ciąg iid — każde okno wygląda tak samo.`],
+    [r`<b>Nie jest słabo stacjonarny:</b> $E u_t^2=\sum_{k\ge1}(2^k)^2\cdot\frac1{2^k}=\sum_{k\ge1}2^k=2+4+8+\dots=\infty$. Więc $EX_t^2=\infty$ — warunek (1) nie zachodzi.`, r`Wystarczy obalić jeden warunek. $X_t=u_t+(\text{reszta niezależna od }u_t)$, a dodanie niezależnej reszty nie zmniejszy nieskończonego $Eu_t^2$.`]
   ]),
   parts: [
     P('Ścisła stacjonarność — co dokładnie mówi definicja', r`
@@ -53,33 +53,39 @@ Topic({
         [r`(3) $(X_t,X_{t+h})\overset d=(X_0,X_h)$`, r`ścisła stacjonarność z $n=2$ i przesunięciem o $-t$`],
         [r`$\mathrm{Cov}(X_t,X_{t+h})=E[X_tX_{t+h}]-\mu^2=E[X_0X_h]-\mu^2=\mathrm{Cov}(X_0,X_h)$`, r`$E[X_tX_{t+h}]$ to funkcja rozkładu łącznego pary — ten sam rozkład daje tę samą liczbę. Wynik zależy tylko od $h$: to jest $\gamma(h)$.`]
       ])}
-      ${WARN(r`Bez założenia $EX_t^2\lt\infty$ ten dowód się sypie w punkcie (1) — i to jest dokładnie dziura, w którą trafia przykład z rozkładem Cauchy’ego.`)}`),
-    P('Kontrprzykład: iid Cauchy — ściśle stacjonarny', r`
-      <p>Niech $X_t$, $t\in\mathbb Z$, będą <b>niezależne</b> i każda ma rozkład Cauchy’ego: gęstość $f(x)=\frac{1}{\pi(1+x^2)}$, dystrybuanta $F(x)=\frac12+\frac1\pi\arctan x$.</p>
+      ${WARN(r`Bez założenia $EX_t^2\lt\infty$ ten dowód się sypie w punkcie (1) — i to jest dokładnie dziura, w którą trafia kontrprzykład (szum bez skończonej wariancji).`)}`),
+    P('Prosty kontrprzykład: szum z rzutów monetą', r`
+      <p>Potrzebujemy szumu, który jest iid (to da ścisłą stacjonarność), ale <b>nie ma skończonej wariancji</b> (to zepsuje słabą). Najprostszy taki szum zbudujesz monetą:</p>
+      ${DEF('Szum „monetowy”', r`W chwili $t$ rzucasz monetą, aż wypadnie orzeł. Jeśli trwało to $k$ rzutów, to $|u_t|=2^k$; znak $+$ albo $-$ losujesz drugą monetą. Każda chwila — nowe, niezależne rzuty.`)}
+      <table class="t"><tr><th>liczba rzutów $k$</th><th>1</th><th>2</th><th>3</th><th>4</th><th>…</th></tr>
+      <tr><td>$P(K=k)$</td><td>$\frac12$</td><td>$\frac14$</td><td>$\frac18$</td><td>$\frac1{16}$</td><td>…</td></tr>
+      <tr><td>$|u_t|=2^k$</td><td>2</td><td>4</td><td>8</td><td>16</td><td>…</td></tr>
+      <tr><td>$u_t^2=4^k$</td><td>4</td><td>16</td><td>64</td><td>256</td><td>…</td></tr>
+      <tr><td>wkład do $Eu_t^2$: $4^k\cdot\frac1{2^k}$</td><td>2</td><td>4</td><td>8</td><td>16</td><td>…</td></tr></table>
       ${STEPS([
-        [r`$P(X_{t_1+h}\le x_1,\dots,X_{t_n+h}\le x_n)$`, r`dystrybuanta łączna przesuniętego wektora`],
-        [r`$=P(X_{t_1+h}\le x_1)\cdots P(X_{t_n+h}\le x_n)$`, r`<b>niezależność</b>: prawdopodobieństwo części wspólnej zdarzeń niezależnych to iloczyn`],
-        [r`$=F(x_1)\cdots F(x_n)$`, r`<b>jednakowy rozkład</b>: każda zmienna ma tę samą dystrybuantę $F$, niezależnie od indeksu`],
-        [r`$=P(X_{t_1}\le x_1,\dots,X_{t_n}\le x_n)$`, r`ten sam rachunek czytany od tyłu bez przesunięcia`]
+        [r`$E u_t=0$?`, r`$u_t$ i $-u_t$ są równie prawdopodobne, ale uwaga: nawet $E|u_t|=\sum_k2^k\cdot\frac1{2^k}=1+1+1+\dots=\infty$, więc średnia w ogóle nie jest dobrze określona`],
+        [r`$E u_t^2=\sum_{k\ge1}4^k\cdot\frac{1}{2^k}=\sum_{k\ge1}2^k$`, r`wartość oczekiwana = suma (wartość × prawdopodobieństwo); $\frac{4^k}{2^k}=2^k$`],
+        [r`$=2+4+8+16+\dots=\infty$`, r`każdy kolejny wyraz jest <b>większy</b>, a nie mniejszy — suma rośnie bez końca`]
       ])}
-      <p>Dystrybuanta łączna wyznacza rozkład łączny, więc rozkłady są równe dla każdego $n$, $t_i$, $h$ ⇒ <b>ściśle stacjonarny</b>.</p>
-      ${KEY(r`<b>Każdy ciąg iid jest ściśle stacjonarny</b> — bez względu na to, czy ma momenty. To najprostsza „fabryka” przykładów.`)}`),
-    P('Kontrprzykład: iid Cauchy — NIE słabo stacjonarny', r`
-      ${STEPS([
-        [r`$E X_t^2=\int_{-\infty}^{\infty}x^2\cdot\frac{1}{\pi(1+x^2)}\,dx$`, r`definicja drugiego momentu przez gęstość`],
-        [r`$\frac{x^2}{1+x^2}=1-\frac{1}{1+x^2}\ \xrightarrow{x\to\pm\infty}\ 1$`, r`funkcja podcałkowa nie maleje do zera — dąży do $\frac1\pi$`],
-        [r`$\int_{-M}^{M}\frac{1}{\pi}\Big(1-\frac1{1+x^2}\Big)dx=\frac{2M}{\pi}-\frac{2\arctan M}{\pi}\to\infty$`, r`liczymy dokładnie: $\int\frac{dx}{1+x^2}=\arctan x$; pierwszy wyraz rośnie liniowo, drugi jest ograniczony przez $1$`],
-        [r`$E X_t^2=\infty$`, r`warunek (1) słabej stacjonarności <b>nie zachodzi</b>`]
-      ])}
-      ${NOTE(r`Jeszcze mocniej: nie istnieje nawet średnia, bo $E|X_t|=\frac2\pi\int_0^\infty\frac{x}{1+x^2}dx=\frac1\pi\big[\ln(1+x^2)\big]_0^\infty=\infty$. Więc warunek (2) też nie ma sensu.`)}
-      ${EX('Inne poprawne przykłady', r`<ul><li>iid z rozkładu $t$-Studenta z 2 stopniami swobody: $EX_t=0$ istnieje, ale $\mathrm{Var}X_t=\infty$.</li><li>iid z rozkładu Pareto o indeksie $\alpha\in(1,2]$: średnia skończona, wariancja nieskończona.</li><li>Ogólnie: <b>dowolny ciąg iid o $EX_t^2=\infty$</b>.</li></ul>`)}`),
+      ${INT(r`Wielkie wartości są rzadkie ($2^{10}=1024$ zdarza się raz na ~1000), ale ich kwadraty rosną szybciej, niż maleje prawdopodobieństwo. Średni kwadrat „nie ma gdzie się zatrzymać”.`)}`),
+    P('Trzy proste procesy z tym szumem — każdy ściśle, żaden słabo', r`
+      <table class="t"><tr><th>Proces</th><th>Dlaczego ściśle stacjonarny</th><th>Dlaczego nie słabo</th></tr>
+      <tr><td>$X_t=u_t$</td><td>ciąg iid: rozkład dowolnego okna to iloczyn tych samych rozkładów, w którym nie ma $t$</td><td>$EX_t^2=Eu_t^2=\infty$</td></tr>
+      <tr><td>$X_t=u_t+0.5\,u_{t-1}$ (MA(1))</td><td>$X_t$ liczone z okna $(u_{t-1},u_t)$ zawsze tym samym wzorem; okna ciągu iid po przesunięciu mają ten sam rozkład</td><td>zawiera $u_t$, niezależne od $0.5u_{t-1}$ ⇒ $EX_t^2=\infty$</td></tr>
+      <tr><td>$X_t=0.5\,X_{t-1}+u_t$ (AR(1))</td><td>rozwiązanie $X_t=u_t+0.5u_{t-1}+0.25u_{t-2}+\dots$ — ten sam przepis na przesuniętym ciągu iid</td><td>jak wyżej: zawiera $u_t$ ⇒ $EX_t^2=\infty$</td></tr></table>
+      <p><b>Dlaczego dodanie niezależnej reszty $R$ nie „naprawi” wariancji?</b> Dla ustalonej liczby $r$: $(u+r)^2\ge\frac12u^2-r^2$ (bo $u^2=((u+r)-r)^2\le2(u+r)^2+2r^2$). Średnia prawej strony to $\infty$, więc i lewej.</p>
+      ${KEY(r`Przepis na egzamin: <b>„dowolny ciąg iid bez skończonej wariancji”</b> jest ściśle, ale nie słabo stacjonarny. Każdy stały wzór (MA, AR z $|\phi|\lt1$) zastosowany do takiego szumu — też.`)}
+      ${NOTE(r`W książkach zwykle podaje się <b>rozkład Cauchy’ego</b>. To ta sama idea: Cauchy to iloraz $Z/W$ dwóch niezależnych $N(0,1)$ — gdy $W$ wypadnie blisko zera, iloraz jest ogromny, i to na tyle często, że $EX^2=\infty$. Na egzaminie możesz napisać „iid Cauchy, bo nie ma wariancji” albo użyć szumu monetowego, który łatwo policzyć.`)}`),
     P('Odwrotnie: słabo, ale nie ściśle stacjonarny (warto znać)', r`
-      <p>Niech $X_t$ niezależne, dla $t$ parzystych $X_t\sim N(0,1)$, dla nieparzystych $X_t\sim U(-\sqrt3,\sqrt3)$.</p>
+      <p>Niezależne $X_t$, dwa różne „losowania” na zmianę:</p>
+      <table class="t"><tr><th></th><th>wartości</th><th>$EX_t$</th><th>$EX_t^2$</th></tr>
+      <tr><td>$t$ parzyste</td><td>$-1$ lub $+1$ (moneta, po $\frac12$)</td><td>$0$</td><td>$1$</td></tr>
+      <tr><td>$t$ nieparzyste</td><td>$-2$ ($\frac18$), $0$ ($\frac34$), $+2$ ($\frac18$)</td><td>$0$</td><td>$4\cdot\frac18+4\cdot\frac18=1$</td></tr></table>
       <ul>
-        <li><b>Słabo stacjonarny:</b> $EX_t=0$ zawsze; $\mathrm{Var}X_t=1$ zawsze (dla jednostajnego: $\frac{(2\sqrt3)^2}{12}=1$); $\mathrm{Cov}(X_t,X_s)=0$ dla $t\ne s$ z niezależności. Czyli to $WN(0,1)$.</li>
-        <li><b>Nie ściśle:</b> $X_0$ i $X_1$ mają różne rozkłady (normalny vs jednostajny), więc już dla $n=1$, $h=1$ rozkłady się różnią. Np. $P(X_1\gt2)=0$, a $P(X_0\gt2)\approx0.023$.</li>
+        <li><b>Słabo stacjonarny:</b> średnia zawsze $0$, wariancja zawsze $1$, kowariancje $0$ (niezależne) ⇒ to biały szum $WN(0,1)$.</li>
+        <li><b>Nie ściśle:</b> $P(X_0=0)=0$, a $P(X_1=0)=\frac34$ — rozkłady w różnych chwilach są różne.</li>
       </ul>
-      ${THM('Wyjątek: proces gaussowski', r`Jeśli $\{X_t\}$ jest gaussowski (każdy wektor $(X_{t_1},\dots,X_{t_n})$ ma łączny rozkład normalny) i słabo stacjonarny, to jest ściśle stacjonarny. Powód: rozkład normalny wektora jest <b>w całości wyznaczony</b> przez wektor średnich i macierz kowariancji, a te przy słabej stacjonarności nie zmieniają się po przesunięciu.`)}`),
+      ${THM('Wyjątek: proces gaussowski', r`Jeśli $\{X_t\}$ jest gaussowski i słabo stacjonarny, to jest ściśle stacjonarny — bo rozkład normalny jest <b>w całości wyznaczony</b> przez średnie i kowariancje.`)}`),
     P('Jak na egzaminie uzasadniać „jest / nie jest stacjonarny” — szablon', r`
       ${HOW(r`<ol><li>Policz $E X_t$. Zależy od $t$? → <b>nie</b> jest słabo stacjonarny (np. trend $\alpha+\beta t$).</li><li>Policz $\mathrm{Var}X_t$. Zależy od $t$ albo jest $\infty$? → <b>nie</b> (np. błądzenie: $t\sigma^2$).</li><li>Policz $\mathrm{Cov}(X_t,X_{t+h})$ rozpisując sumy (dwuliniowość). Wynik zależy tylko od $h$? → <b>jest</b>.</li></ol>`)}
       <table class="t"><tr><th>Proces</th><th>$EX_t$</th><th>$\mathrm{Var}X_t$</th><th>Słabo stacj.?</th></tr>
@@ -91,13 +97,15 @@ Topic({
       <tr><td>MA(1) $e_t+\theta e_{t-1}$</td><td>$0$</td><td>$\sigma^2(1+\theta^2)$</td><td>✅ dla każdego $\theta$</td></tr>
       <tr><td>AR(1), $|\phi|\lt1$</td><td>$0$</td><td>$\sigma^2/(1-\phi^2)$</td><td>✅</td></tr></table>`, { viz: 'stationarity', read: r`<p>Ruchoma średnia i ruchome ±2 odchylenia w oknie. Dla procesu stacjonarnego pas jest poziomy i stałej szerokości; dla błądzenia rozszerza się; dla trendu przesuwa w górę. To ilustracja warunków (2) i (3), nie formalny test.</p>` })
   ],
-  pit: r`<ul><li>Podanie przykładu „słabo, ale nie ściśle” zamiast odwrotnego — czytaj pytanie dwa razy.</li><li>Pominięcie warunku $EX_t^2\lt\infty$ w definicji słabej stacjonarności — a przecież właśnie on obala przykład.</li><li>Napisanie „Cauchy nie ma wariancji” <b>bez uzasadnienia</b> — dopisz całkę i dlaczego jest rozbieżna.</li><li>W ścisłej stacjonarności pisanie tylko o rozkładach brzegowych ($n=1$) — trzeba „dla każdego $n$”.</li></ul>`,
+  pit: r`<ul><li>Podanie przykładu „słabo, ale nie ściśle” zamiast odwrotnego — czytaj pytanie dwa razy.</li><li>Pominięcie warunku $EX_t^2\lt\infty$ w definicji słabej stacjonarności — a przecież właśnie on obala przykład.</li><li>Napisanie „ten szum nie ma wariancji” <b>bez uzasadnienia</b> — dopisz jedną linijkę rachunku, np. $Eu_t^2=2+4+8+\dots=\infty$.</li><li>Podanie błądzenia losowego $X_t=X_{t-1}+u_t$ jako przykładu — ono nie jest <b>ani</b> ściśle, <b>ani</b> słabo stacjonarne ($\mathrm{Var}X_t=t\sigma^2$).</li><li>W ścisłej stacjonarności pisanie tylko o rozkładach brzegowych ($n=1$) — trzeba „dla każdego $n$”.</li></ul>`,
   cards: [
     [r`Ile warunków ma słaba stacjonarność?`, r`Trzy: $EX_t^2\lt\infty$, $EX_t=\mu$, $\mathrm{Cov}(X_t,X_{t+h})=\gamma(h)$.`],
     [r`Czy każdy ciąg iid jest ściśle stacjonarny?`, r`Tak — rozkład łączny to iloczyn tych samych dystrybuant.`],
-    [r`Czy każdy ciąg iid jest słabo stacjonarny?`, r`Nie — tylko gdy $EX_t^2\lt\infty$. Kontrprzykład: Cauchy.`],
+    [r`Czy każdy ciąg iid jest słabo stacjonarny?`, r`Nie — tylko gdy $EX_t^2\lt\infty$. Kontrprzykład: szum z rzutów monetą $u_t=\pm2^k$ ($Eu_t^2=2+4+8+\dots=\infty$).`],
+    [r`Prosty proces: ściśle, ale nie słabo stacjonarny?`, r`$X_t=0.5X_{t-1}+u_t$ (albo $X_t=u_t$) z szumem iid bez wariancji, np. $u_t=\pm2^k$ z $P=\frac12\cdot2^{-k}$.`],
+    [r`Czy $X_t=X_{t-1}+u_t$ jest ściśle stacjonarny?`, r`Nie — to błądzenie losowe, $\mathrm{Var}X_t=t\sigma^2$ rośnie, więc rozkład $X_t$ zmienia się w czasie. Nie jest ani ściśle, ani słabo.`],
     [r`Kiedy słaba ⇒ ścisła?`, r`Dla procesu gaussowskiego (rozkład wyznaczony przez średnie i kowariancje).`],
-    [r`Czy biały szum $WN(0,\sigma^2)$ musi być ściśle stacjonarny?`, r`Nie — tylko nieskorelowany; rozkłady mogą się zmieniać (przykład normalny/jednostajny).`]
+    [r`Czy biały szum $WN(0,\sigma^2)$ musi być ściśle stacjonarny?`, r`Nie — tylko nieskorelowany; rozkłady mogą się zmieniać (na zmianę $\pm1$ i $\{-2,0,2\}$).`]
   ],
   links: [['w1/l5', '🎓 Kraina 1 · Pojęcie stacjonarności'], ['w1/l7', '🎓 Kraina 1 · Szum, błądzenie, różnicowanie']]
 });

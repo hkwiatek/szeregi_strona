@@ -143,7 +143,7 @@ World({
         o: ['3 (dla h=0: wariancja zależy od t)', '2', '1', 'żaden'], a: 0, why: r`$E X_t=0$, ale $\mathrm{Var}X_t=(1+t/100)^2$.` },
       { t: 'quiz', q: r`Co jest zawsze prawdą?`,
         o: [r`ścisła + $E X_t^2<\infty$ ⇒ słaba`, 'słaba ⇒ ścisła', 'ścisła ⇒ słaba (bez założeń)', 'słaba ⇒ gaussowski'], a: 0,
-        why: r`iid Cauchy’ego jest ściśle stacjonarny, ale nie ma wariancji — stąd potrzebne $E X_t^2\lt\infty$.` }
+        why: r`$X_t=u_t$ z szumem iid bez wariancji (np. $u_t=\pm2^k$ z prawd. $\frac12\cdot2^{-k}$, $Eu_t^2=2+4+8+\dots=\infty$) jest ściśle stacjonarny, ale nie słabo — stąd potrzebne $E X_t^2\lt\infty$.` }
     ] },
     /* ---------------- L5 ---------------- */
     { id: 'l5', title: 'Autokowariancja, ACF i ich własności', steps: [

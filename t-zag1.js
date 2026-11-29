@@ -85,23 +85,23 @@ Topic({
   ],
   answer: ANS([
     [r`<b>Ścisła:</b> $\forall n,\ \forall t_1..t_n,\ \forall h$: $(X_{t_1},\dots,X_{t_n})\overset d=(X_{t_1+h},\dots,X_{t_n+h})$. <b>Słaba:</b> $EX_t^2\lt\infty$, $EX_t=\mu$, $\mathrm{Cov}(X_t,X_{t+h})=\gamma(h)$.`, null],
-    [r`<b>Słabo i ściśle:</b> iid $N(0,1)$ — iid ⇒ ściśle; momenty skończone ⇒ słabo. Też każdy stacjonarny proces gaussowski, np. AR(1) z normalnym szumem.`, null],
-    [r`<b>Ściśle, nie słabo:</b> iid Cauchy — ściśle (iid), ale $EX_t^2=\infty$.`, null],
-    [r`<b>Słabo, nie ściśle:</b> $X_t$ niezależne, $N(0,1)$ dla $t$ parzystych, $U(-\sqrt3,\sqrt3)$ dla nieparzystych — $WN(0,1)$, ale rozkłady brzegowe różne.`, null],
-    [r`<b>Ani słabo, ani ściśle:</b> błądzenie losowe ($\mathrm{Var}X_t=t\sigma^2$, więc i rozkład $X_t$ zmienia się w czasie); model z trendem ($EX_t=\alpha+\beta t$).`, null]
+    [r`<b>Słabo i ściśle:</b> $X_t=u_t$, $u_t$ iid $N(0,1)$ — iid ⇒ ściśle; $Eu_t^2=1$ ⇒ słabo. Też $X_t=0.5X_{t-1}+u_t$ z normalnym szumem.`, null],
+    [r`<b>Ściśle, nie słabo:</b> $X_t=0.5X_{t-1}+u_t$ (albo $X_t=u_t$), gdzie $u_t$ iid, $u_t=\pm2^k$ z prawd. $\frac12\cdot\frac1{2^k}$ (rzuty monetą do orła) — ściśle, bo to stały przepis na ciągu iid; nie słabo, bo $Eu_t^2=\sum_k4^k2^{-k}=2+4+8+\dots=\infty$.`, null],
+    [r`<b>Słabo, nie ściśle:</b> $X_t$ niezależne; dla parzystych $t$: $\pm1$ (moneta), dla nieparzystych: $-2,0,2$ z prawd. $\frac18,\frac34,\frac18$. Średnia 0, wariancja 1, kowariancje 0 ⇒ $WN(0,1)$; ale $P(X_0=0)=0\ne\frac34=P(X_1=0)$.`, null],
+    [r`<b>Ani słabo, ani ściśle:</b> błądzenie losowe $X_t=X_{t-1}+u_t$ ($\mathrm{Var}X_t=t\sigma^2$, więc i rozkład $X_t$ zmienia się w czasie); model z trendem $X_t=1+2t+u_t$ ($EX_t=1+2t$).`, null]
   ]),
   parts: [].concat(PARTS('e1'), [
     P('Cztery kategorie — tabela przykładów', r`
       <table class="t"><tr><th></th><th>słabo ✅</th><th>słabo ❌</th></tr>
-      <tr><td><b>ściśle ✅</b></td><td>iid $N(0,\sigma^2)$; gaussowski AR(1), $|\phi|\lt1$</td><td>iid Cauchy; iid $t_2$</td></tr>
-      <tr><td><b>ściśle ❌</b></td><td>niezależne naprzemiennie $N(0,1)$ / $U(-\sqrt3,\sqrt3)$</td><td>błądzenie losowe; trend $\alpha+\beta t+U_t$; $X_t=tU_t$</td></tr></table>
+      <tr><td><b>ściśle ✅</b></td><td>$X_t=u_t$ lub $X_t=0.5X_{t-1}+u_t$, $u_t$ iid $N(0,1)$</td><td>te same wzory, ale $u_t=\pm2^k$ z prawd. $\frac12\cdot2^{-k}$ (brak wariancji)</td></tr>
+      <tr><td><b>ściśle ❌</b></td><td>niezależne na zmianę: $\pm1$ / $\{-2,0,2\}$</td><td>$X_t=X_{t-1}+u_t$; $X_t=1+2t+u_t$; $X_t=t\,u_t$</td></tr></table>
       ${EX('Dowód: MA(1) z iid N(0,σ²) jest ściśle stacjonarny', r`$(X_{t_1+h},\dots,X_{t_n+h})$ to ta sama funkcja liniowa wektora $(e_{t_1+h-1},e_{t_1+h},\dots)$, co $(X_{t_1},\dots,X_{t_n})$ wektora $(e_{t_1-1},e_{t_1},\dots)$. Oba wektory szumów są iid o tym samym rozkładzie ⇒ obrazy mają ten sam rozkład. Ogólnie: <b>funkcja (mierzalna) skończonego okna ciągu iid jest ściśle stacjonarna</b>.`)}`)
   ]),
   pit: r`<ul><li>Uzasadnienie „nie jest stacjonarny, bo wykres rośnie” — trzeba policzyć moment.</li><li>Zapominanie, że słaba wymaga skończonego drugiego momentu.</li></ul>`,
   cards: [
-    [r`Przykład: ściśle, nie słabo?`, r`iid Cauchy`],
-    [r`Przykład: słabo, nie ściśle?`, r`Niezależne naprzemiennie $N(0,1)$ i $U(-\sqrt3,\sqrt3)$`],
-    [r`Przykład: ani to, ani to?`, r`Błądzenie losowe`]
+    [r`Przykład: ściśle, nie słabo?`, r`$X_t=0.5X_{t-1}+u_t$ z szumem iid bez wariancji ($u_t=\pm2^k$, $Eu_t^2=2+4+8+\dots=\infty$)`],
+    [r`Przykład: słabo, nie ściśle?`, r`Niezależne na zmianę: $\pm1$ i $\{-2,0,2\}$ (prawd. $\frac18,\frac34,\frac18$)`],
+    [r`Przykład: ani to, ani to?`, r`Błądzenie losowe $X_t=X_{t-1}+u_t$`]
   ],
   links: [['w1/l5', '🎓 Kraina 1 · Stacjonarność']]
 });
