@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Szeregi czasowe — gra-kurs</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="top">
+  <div class="logo" onclick="go('#/map')">📈 Szeregi<span>Czasowe</span></div>
+  <nav class="tabs">
+    <button data-r="map" onclick="go('#/map')">🗺️ Mapa</button>
+    <button data-r="topics" onclick="go('#/topics')">🎯 Zagadnienia i egzamin</button>
+    <button data-r="glossary" onclick="go('#/glossary')">📖 Słownik</button>
+    <button data-r="lab" onclick="go('#/lab')">🧪 Laboratorium</button>
+    <button data-r="game" onclick="go('#/game')">🕵️ Detektyw</button>
+    <button data-r="exam" onclick="go('#/exam')">📝 Egzamin próbny</button>
+  </nav>
+  <div class="hud"><span class="lvl" id="lvl"></span><div class="xpbar"><i id="xpfill"></i></div></div>
+</header>
+<main id="app"></main>
+<script src="engine.js"></script>
+<script src="viz-core.js"></script>
+<script src="viz-1.js"></script>
+<script src="viz-2.js"></script>
+<script src="viz-3.js"></script>
+<script src="w0.js"></script>
+<script src="w1.js"></script>
+<script src="w2.js"></script>
+<script src="w3.js"></script>
+<script src="w4.js"></script>
+<script src="w5.js"></script>
+<script src="w6.js"></script>
+<script src="lec1.js"></script>
+<script src="lec2.js"></script>
+<script src="lec3.js"></script>
+<script src="lec4.js"></script>
+<script src="lec5.js"></script>
+<script src="lec6.js"></script>
+<script src="t-exam.js"></script>
+<script src="t-zag1.js"></script>
+<script src="t-zag2.js"></script>
+<script>window.addEventListener('load', () => App.start());</script>
+</body>
+</html>
